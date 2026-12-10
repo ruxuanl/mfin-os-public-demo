@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-import { rebuildSearchIndex } from "@/app/(app)/search/actions";
 import { SubmitButton } from "@/components/operation-feedback";
 import { PageHeader } from "@/components/page-header";
 import { requireUser } from "@/lib/auth/session";
@@ -39,11 +38,11 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
 
   return (
     <div className="page-shell">
-      <PageHeader eyebrow="Universal search" title="搜索" description="检索岗位、候选和邮件摘要。关键词逐个必须命中；结果遵守你的权限与隐私锁，并标注来源与时间。" />
+      <PageHeader eyebrow="Universal search" title="搜索" description="检索演示岗位、候选和邮件摘要。多个关键词须同时匹配。试试「海岚」或「研究 香港」。" />
       {notice ? <p className="workspace-notice">{notice}</p> : null}
       <section className="workspace-section">
         <form className="search-form" method="get">
-          <input name="q" defaultValue={params.query} placeholder="关键词，例如：投行 Python 上海" maxLength={200} autoFocus />
+          <input name="q" defaultValue={params.query} placeholder="关键词，例如：海岚 研究" maxLength={200} autoFocus />
           <fieldset className="search-types">
             {Object.entries(typeLabels).map(([value, label]) => (
               <label key={value}><input type="checkbox" name="type" value={value} defaultChecked={params.types.includes(value as never)} />{label}</label>
@@ -80,7 +79,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
                           <Link href={resultHref(item)}><strong>{item.title}</strong></Link>
                           {item.snippet ? <p>{item.snippet}</p> : null}
                           <small>
-                            来源：{sourceLabels[item.source_kind] ?? item.source_kind} · {formatDate(item.source_at)} · 索引于 {formatDate(item.indexed_at)}
+                            来源：{sourceLabels[item.source_kind] ?? item.source_kind} · {formatDate(item.source_at)} · 更新于 {formatDate(item.indexed_at)}
                             {item.source_url ? <> · <a className="quiet-link" href={item.source_url} target="_blank" rel="noreferrer noopener">原始来源 ↗</a></> : null}
                           </small>
                         </li>
@@ -94,7 +93,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
         <div className="workspace-section-heading"><div><p>Multi-hop questions</p><h2>按条件提问</h2></div></div>
         <p className="section-note">把“阶段 + 技能 + 回复 + 简历差距 + 截止 + 地点”组合成一句话；规则解析（非 AI），并显示系统如何理解。</p>
         <form className="search-form" method="get">
-          <input name="ask" defaultValue={ask} placeholder="例如：投过、要求 Python、还没回复" maxLength={200} />
+          <input name="ask" defaultValue={ask} placeholder="例如：已经回复了的投递" maxLength={200} />
           <SubmitButton className="primary-button" pendingLabel="正在查询…">提问</SubmitButton>
         </form>
         <div className="question-presets">
@@ -129,12 +128,6 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
                   )}
       </section>
 
-      <section className="workspace-section">
-        <form action={rebuildSearchIndex} className="search-rebuild">
-          <p className="section-note">索引由数据库触发器自动维护，可随时从业务数据完整重建；完整邮件正文从不进入索引。</p>
-          <SubmitButton className="quiet-button" pendingLabel="正在重建…">重建搜索索引</SubmitButton>
-        </form>
-      </section>
     </div>
   );
 }

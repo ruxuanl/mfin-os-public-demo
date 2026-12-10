@@ -3,7 +3,7 @@ export const searchObjectTypes = ["opportunity", "candidate", "gmail_message"] a
 export type SearchObjectType = (typeof searchObjectTypes)[number];
 
 const stages = new Set(["new", "evaluation", "preparation", "submitted", "test", "interview", "waiting", "offer", "ended",
-  "candidate", "later", "job", "academic", "personal", "pending"]);
+  "candidate", "later", "job", "academic", "personal", "other", "pending"]);
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 
 type Raw = Record<string, string | string[] | undefined>;
@@ -49,6 +49,7 @@ export function hasCriteria(params: SearchParams) {
 
 export function resultHref(item: { object_type: string; object_id: string; track: string | null }) {
   if (item.object_type === "opportunity") return `${item.track === "graduate" ? "/graduate" : "/internships"}/${item.object_id}`;
-  if (item.object_type === "candidate") return item.track === "graduate" ? "/graduate" : "/internships";
+  if (item.object_type === "candidate") return `${item.track === "graduate" ? "/graduate" : "/internships"}?tab=candidates`;
+  if (item.object_type === "gmail_message") return `/inbox?message=${encodeURIComponent(item.object_id)}`;
   return "/inbox";
 }

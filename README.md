@@ -7,6 +7,7 @@ MFin OS is a personal operating workspace for recruiting, coursework, email tria
 ## Walkthrough
 
 - Open the **Dashboard** to review the application funnel and inbox activity.
+- Search **海岚** in the workspace header to find matching roles and mail. On the search page, try **已经回复了的投递** for a condition-based query against the sample records.
 - Switch between tracked roles and the candidate pool under **实习**. Open a record to review its JD, stage, and timeline.
 - Browse **收件箱**, **日历**, **学业**, **秋招**, and **材料** to inspect related sample records.
 - Open **日报与周报** to read archived reports or **模拟面试** to review sample questions, answers, feedback, and PDF records.

@@ -19,7 +19,7 @@ describe("parseSearchParams", () => {
 describe("resultHref", () => {
   it("links each object type to where it lives", () => {
     expect(resultHref({ object_type: "opportunity", object_id: "abc", track: "graduate" })).toBe("/graduate/abc");
-    expect(resultHref({ object_type: "candidate", object_id: "abc", track: "internship" })).toBe("/internships");
-    expect(resultHref({ object_type: "gmail_message", object_id: "abc", track: null })).toBe("/inbox");
+    expect(resultHref({ object_type: "candidate", object_id: "abc", track: "internship" })).toBe("/internships?tab=candidates");
+    expect(resultHref({ object_type: "gmail_message", object_id: "abc", track: null })).toBe("/inbox?message=abc");
   });
 });

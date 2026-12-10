@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {queryPublicOpportunities,searchPublicWorkspace} from '@/lib/search/public-search';
 const file=()=>join(process.cwd(),'local-data/db.json');
 const profile=()=>JSON.parse(readFileSync(join(process.cwd(),'local-data/profile.json'),'utf8'));
 const read=()=>JSON.parse(readFileSync(file(),'utf8')) as Record<string,any[]>;
@@ -40,6 +41,11 @@ class Query {
 }
 async function rpc(name:string,p:any={}){
  const db=read();
+ if(name==='search_my_workspace'||name==='query_my_opportunities'){
+  const owner=profile().id;
+  if((db.privacy_locks??[]).some(row=>row.user_id===owner&&row.is_locked))return result(null,{message:'privacy_locked'});
+  return result(name==='search_my_workspace'?searchPublicWorkspace(db,owner,p):queryPublicOpportunities(db,owner,p));
+ }
  if(name==='read_my_mailbox'){
   const all=db.inbox_mail_view??[],counts:any[]=[];
   for(const category of ['job','academic','other'])for(const priority of ['important','attention','normal'])counts.push({category,priority,count:all.filter(m=>m.category===category&&m.priority===priority).length});
