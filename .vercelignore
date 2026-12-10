@@ -1,0 +1,9 @@
+.git/
+.next/
+out/
+node_modules/
+.env*
+docs/
+tests/
+test-results/
+playwright-report/
