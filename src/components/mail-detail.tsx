@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SubmitButton } from "@/components/operation-feedback";
+import { DemoButton } from "@/components/demo-feedback";
 import { deleteGmailAttachmentAction,resolveInboxItemAction,undoGmailUpdateAction,decideCommunicationLinkAction,editMailInsightAction } from "@/app/(app)/inbox/actions";
 import type { getMailDetail } from "@/lib/gmail/insight-data";
 import { categoryLabels,priorityLabels,mailCategories,mailPriorities } from "@/lib/gmail/insight-model";
@@ -10,7 +11,7 @@ export function MailDetail({ data,returnTo }: { data: NonNullable<Awaited<Return
     <span className={`mail-priority is-${mail.priority}`}>{priorityLabels[mail.priority]}</span>
     <h2>{mail.summary}</h2>
     <dl className="mail-metadata"><div><dt>发件人</dt><dd>{mail.sender_summary || "未知发件人"}</dd></div><div><dt>收到时间</dt><dd>{new Date(mail.received_at).toLocaleString("zh-CN",{ timeZone: "Asia/Hong_Kong",hour12: false })}</dd></div><div><dt>原主题</dt><dd>{mail.subject || "无主题"}</dd></div></dl>
-    <a href={mail.gmail_link} target="_blank" rel="noreferrer" className="quiet-link">打开 Gmail 原邮件 ↗</a>
+    <DemoButton action="查看邮件原文">查看 Gmail 原文样例</DemoButton>
     <section className="mail-detail-section"><h3>整理依据</h3><p>{mail.reason || "尚无 AI 摘要，当前按邮件主题与本地规则临时展示。"}</p>
       {mail.summary && mail.analysis_status!=="completed" && mail.reason ? <p className="section-note">本次整理未完成，保留上次结果。</p> : null}
       {mail.deadline ? <p className="section-note">截止：{new Date(mail.deadline).toLocaleString("zh-CN",{ timeZone: "Asia/Hong_Kong",hour12: false })}</p> : null}

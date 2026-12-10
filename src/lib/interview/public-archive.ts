@@ -5,6 +5,7 @@ const base = "/api/interview-runtime";
 const assets = {
   "app.js": "text/javascript; charset=utf-8",
   "voice.js": "text/javascript; charset=utf-8",
+  "simulation.js": "text/javascript; charset=utf-8",
   "style.css": "text/css; charset=utf-8",
 } as const;
 const dir = () => join(process.cwd(), "local-data", "interview");

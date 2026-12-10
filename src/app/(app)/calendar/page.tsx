@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PageHeader } from "@/components/page-header";
+import { DemoButton } from "@/components/demo-feedback";
 import { OperationLink, SubmitButton } from "@/components/operation-feedback";
 import { ReauthenticateControl } from "@/components/reauthenticate-control";
 import { CalendarMonth } from "@/components/calendar-month";
@@ -133,12 +134,14 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
       <div className="calendar-section-header">
         <div><h2 id="calendar-heading">Calendar</h2><p className="calendar-muted">合成日程 · 香港时间</p></div>
         <div className="calendar-toolbar-actions">
-          <span className={"status-pill" + (live ? " is-ready" : "")}>仅供浏览</span>
+          <span className={"status-pill" + (live ? " is-ready" : "")}>模拟同步</span>
+          <DemoButton action="同步 Google Calendar">立即同步</DemoButton>
 
           <details className="calendar-settings">
             <summary className="quiet-button">连接设置</summary>
             <div className="calendar-settings-panel">
-              <strong>Google Calendar 样例</strong><p className="calendar-muted">公开版保留样例日程，外部同步已关闭。</p>
+              <strong>Google Calendar 样例</strong><p className="calendar-muted">体验授权和同步回执。</p>
+              <DemoButton action="连接 Google Calendar">连接 Google Calendar</DemoButton>
             </div>
           </details>
         </div>

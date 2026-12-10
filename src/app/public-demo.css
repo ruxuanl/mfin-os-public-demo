@@ -8,3 +8,28 @@
 .skip-link:focus {
   top: 12px;
 }
+
+.public-demo-feedback {
+  position: fixed;
+  z-index: 1000;
+  right: 18px;
+  bottom: 20px;
+  width: min(420px, calc(100% - 36px));
+  max-height: min(580px, calc(100dvh - 105px));
+  overflow: auto;
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--paper-elevated);
+  color: var(--ink);
+  box-shadow: 0 12px 40px rgb(28 49 73 / 20%);
+}
+.public-demo-feedback .feedback-close { float: right; min-width: 33px; min-height: 33px; padding: 0; font-size: 18px; }
+.public-demo-feedback small { color: var(--ink-soft); }
+.public-demo-feedback h2 { margin: 5px 36px 7px 0; font-size: 20px; }
+.public-demo-feedback p, .public-demo-feedback dd { margin: 0; font-size: 13px; line-height: 1.55; }
+.public-demo-feedback dl { margin: 14px 0 9px; }
+.public-demo-feedback dl div { display: grid; grid-template-columns: 4.5em minmax(0, 1fr); gap: 8px; border-top: 1px solid var(--line); padding: 7px 0; }
+.public-demo-feedback dt { font-size: 13px; font-weight: 650; }
+.public-demo-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 680px) { .public-demo-feedback { bottom: 74px; } }

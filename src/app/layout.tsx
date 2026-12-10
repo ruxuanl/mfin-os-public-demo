@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { DemoFeedback } from "@/components/demo-feedback";
 
 import "./globals.css";
 import "./workspace-design.css";
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="zh-Hans" suppressHydrationWarning>
       <body>
         {children}
+        <DemoFeedback />
       </body>
     </html>
   );

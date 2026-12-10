@@ -4,6 +4,7 @@ import "./inbox-view.css";
 import { Icon } from "@/components/icon";
 import { MailMessageList } from "@/components/mail-message-list";
 import { PageHeader } from "@/components/page-header";
+import { DemoButton } from "@/components/demo-feedback";
 import { MailDetailDialog } from "@/components/mail-detail-dialog";
 import { MailDetail } from "@/components/mail-detail";
 import { MailAnalysisProgress } from "@/components/mail-analysis-progress";
@@ -24,7 +25,8 @@ export default async function InboxPage({ searchParams }: { searchParams: Promis
   const count=(c: string,p?: string)=>data.counts.filter(x=>x.category===c && (!p || x.priority===p)).reduce((sum,x)=>sum+Number(x.count),0);
   return <div className="page-shell mail-page">
     <PageHeader eyebrow="INBOX" title={category ? categoryLabels[category] : "收件箱"} action={<details className="mail-tools"><summary aria-label="邮件工具"><Icon name="more"/></summary><div className="mail-tool-panel">
-      <strong>邮件工具</strong><p>合成邮件档案 · 仅供浏览</p>
+      <strong>邮件工具</strong><p>体验合成邮件授权、同步与 AI 整理。</p>
+      <div className="public-demo-actions"><DemoButton action="连接 Gmail">连接 Gmail</DemoButton><DemoButton action="同步 Gmail">立即同步</DemoButton><DemoButton action="整理邮件">AI 整理</DemoButton></div>
       {connection?.last_success_at ? <small>样例归档时间 {new Date(connection.last_success_at).toLocaleString("zh-CN",{timeZone:"Asia/Hong_Kong",hour12:false})}</small> : null}
       <Link className="quiet-link" href="/status">权限与运行状态</Link><Link className="quiet-link" href="/inbox/history">历史导入记录</Link>
       <small>{data.unfinished ? data.unfinished+" 封尚未完成 AI 整理" : "邮件已整理"}</small>

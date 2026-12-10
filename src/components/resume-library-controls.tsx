@@ -1,5 +1,5 @@
 "use client";
-import {createClient} from "@/lib/supabase/client";
+import {DemoButton} from "@/components/demo-feedback";
 import {useRef,useState} from "react";
 import {uploadResume,deleteResumeVersion} from "@/app/(app)/materials/actions";
 import {SubmitButton} from "@/components/operation-feedback";
@@ -33,6 +33,5 @@ export function DeleteResumeButton({id,filename}:{id:string;filename:string}){
 }
 
 export function ResumeReauthenticate(){
- const [error,setError]=useState("");const [busy,setBusy]=useState(false);
- return <div><button type="button" className="quiet-button" disabled={busy} onClick={async()=>{setBusy(true);const r=await createClient().auth.signInWithOAuth({provider:"google",options:{redirectTo:window.location.origin+"/auth/callback?next=/materials",queryParams:{prompt:"select_account"}}});if(r.error){setError("身份验证未启动，请重试。");setBusy(false);}}}>{busy?"正在打开身份验证…":"重新登录验证身份"}</button>{error?<p role="alert">{error}</p>:null}</div>;
+  return <DemoButton action="使用 Google 重新登录验证">重新登录验证身份</DemoButton>;
 }

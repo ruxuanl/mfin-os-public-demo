@@ -1,10 +1,11 @@
 import "./materials-view.css";
-import {ResumeUpload,DeleteResumeButton,ResumeReauthenticate} from "@/components/resume-library-controls";
-import { getAiProviderLabel, isResumeWorkspaceEnabled } from "@/lib/config";
+import {DeleteResumeButton,ResumeReauthenticate} from "@/components/resume-library-controls";
+import { isResumeWorkspaceEnabled } from "@/lib/config";
 import Link from "next/link";
 
 import { analyzeResumeVersion, retryResumeDeletion } from "@/app/(app)/materials/actions";
 import { AutoAnalyzeResume } from "@/components/auto-analyze-resume";
+import { DemoButton } from "@/components/demo-feedback";
 import { SubmitButton } from "@/components/operation-feedback";
 import { PageHeader } from "@/components/page-header";
 import { requireUser } from "@/lib/auth/session";
@@ -89,11 +90,14 @@ export default async function MaterialsPage({
     {notice && !(data.deletionPending && noticeCode === "resume_delete_pending") ? <p className="workspace-notice" role="status">{notice}</p> : null}
     {shouldAutoAnalyze && uploadedVersionId ? <AutoAnalyzeResume resumeVersionId={uploadedVersionId} /> : null}
 
-    <section className="resume-upload-card"><ResumeUpload documents={data.documents}/></section>
+    <section className="resume-upload-card"><div className="material-intake"><div className="intake-main">
+      <span className="material-kicker">添加材料</span><h2>载入一份样例简历</h2><p>体验材料识别与岗位分析流程。</p>
+      <DemoButton className="primary-button" action="模拟上传材料">使用样例简历</DemoButton>
+    </div></div></section>
 
     <div className="resume-budget-strip">
       <div><span>本月 AI 已用 / 已预留</span><strong>HK${(data.monthlyHkdCents / 100).toFixed(2)} / 100.00</strong></div>
-      <div><span>{getAiProviderLabel()} 连接</span><strong>{data.aiConfigured ? "服务器已配置" : "等待 API Key"}</strong></div>
+      <div><span>AI 分析模式</span><strong>合成结果</strong></div>
       <Link className="quiet-link" href="/status">查看权限中心 →</Link>
     </div>
 

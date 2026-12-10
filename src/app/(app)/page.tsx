@@ -1,3 +1,4 @@
+import { DemoButton } from "@/components/demo-feedback";
 import Link from "next/link";
 
 import { generateReportAction } from "@/app/(app)/reports/actions";
@@ -68,10 +69,10 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
       {!morning ? (
         <section className="report-empty-callout">
           <div><h2>{data.reportPermission.allowed ? "生成今天的行动简报" : "报告权限尚未开启"}</h2><p>{data.reportPermission.allowed ? "根据现有行动与日程，整理今天的安排。" : "到状态中心开启“报告生成”；隐私锁开启时服务器仍会拒绝执行。"}</p></div>
-          {data.reportPermission.allowed ? <form action={generateReportAction}><input type="hidden" name="reportType" value="morning" /><input type="hidden" name="returnTo" value="/" /><SubmitButton className="primary-button" pendingLabel="正在生成…">生成日报</SubmitButton></form> : <Link className="primary-button" href="/status">检查报告权限</Link>}
+          {data.reportPermission.allowed ? <form action={generateReportAction}><input type="hidden" name="reportType" value="morning" /><input type="hidden" name="returnTo" value="/" /><SubmitButton className="primary-button" pendingLabel="正在生成…">生成日报</SubmitButton></form> : <DemoButton className="primary-button">生成日报</DemoButton>}
         </section>
       ) : (
-        <div className="report-toolbar"><p>{morning.summary}</p><form action={generateReportAction}><input type="hidden" name="reportType" value="morning" /><input type="hidden" name="returnTo" value="/" /><SubmitButton className="quiet-button" pendingLabel="正在生成…">按最新数据重新生成</SubmitButton></form></div>
+        <div className="report-toolbar"><p>{morning.summary}</p><form action={generateReportAction}><input type="hidden" name="reportType" value="morning" /><input type="hidden" name="returnTo" value="/" /><SubmitButton className="quiet-button" pendingLabel="正在生成…">重新生成日报</SubmitButton></form></div>
       )}
 
       {morning ? <div className="report-layout">
@@ -121,10 +122,10 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
       {!morning ? (
         <section className="report-empty-callout">
           <div><h2>{data.reportPermission.allowed ? "生成今天的行动简报" : "报告权限尚未开启"}</h2><p>{data.reportPermission.allowed ? "根据现有行动与日程，整理今天的安排。" : "到状态中心开启“报告生成”；隐私锁开启时服务器仍会拒绝执行。"}</p></div>
-          {data.reportPermission.allowed ? <form action={generateReportAction}><input type="hidden" name="reportType" value="morning" /><input type="hidden" name="returnTo" value="/" /><SubmitButton className="primary-button" pendingLabel="正在生成…">生成日报</SubmitButton></form> : <Link className="primary-button" href="/status">检查报告权限</Link>}
+          {data.reportPermission.allowed ? <form action={generateReportAction}><input type="hidden" name="reportType" value="morning" /><input type="hidden" name="returnTo" value="/" /><SubmitButton className="primary-button" pendingLabel="正在生成…">生成日报</SubmitButton></form> : <DemoButton className="primary-button">生成日报</DemoButton>}
         </section>
       ) : (
-        <div className="report-toolbar"><p>{morning.summary}</p><form action={generateReportAction}><input type="hidden" name="reportType" value="morning" /><input type="hidden" name="returnTo" value="/" /><SubmitButton className="quiet-button" pendingLabel="正在生成…">按最新数据重新生成</SubmitButton></form></div>
+        <div className="report-toolbar"><p>{morning.summary}</p><form action={generateReportAction}><input type="hidden" name="reportType" value="morning" /><input type="hidden" name="returnTo" value="/" /><SubmitButton className="quiet-button" pendingLabel="正在生成…">重新生成日报</SubmitButton></form></div>
       )}
 
       {morning ? <div className="report-layout">

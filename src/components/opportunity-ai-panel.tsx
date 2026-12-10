@@ -1,7 +1,6 @@
 import { analyzeOpportunityJd, assignOpportunityResume } from "@/app/(app)/materials/actions";
-import { AutoAnalyzeOpportunity } from "@/components/auto-analyze-opportunity";
 import { SubmitButton } from "@/components/operation-feedback";
-import { getAiProviderLabel } from "@/lib/config";
+import { DemoButton } from "@/components/demo-feedback";
 import type { getOpportunityResumeContext } from "@/lib/resumes/data";
 import type { Json } from "@/lib/supabase/database.types";
 
@@ -35,11 +34,10 @@ function score(result: Record<string, Json | undefined>, key: string) {
   return typeof result[key] === "number" ? result[key] : "—";
 }
 
-function PanelBody({ opportunityId, returnTo, data, autoStart = false }: {
+function PanelBody({ opportunityId, returnTo, data }: {
   opportunityId: string;
   returnTo: string;
   data: ResumeContext;
-  autoStart?: boolean;
 }) {
   const current = data.versions.find((version) => version.id === data.currentAssignment?.resume_version_id);
   const defaultMaster = data.versions.find((version) => version.document?.document_kind === "master");
@@ -51,7 +49,7 @@ function PanelBody({ opportunityId, returnTo, data, autoStart = false }: {
       <div><p>AI application brief</p><h2>JD 凝练与投递决策</h2></div>
       <span className="phase-badge">只生成建议与草稿</span>
     </div>
-    <p className="section-note">系统会把这一条 JD 与下方选中的简历发送给 {getAiProviderLabel()}。不会修改文件、发送邮件或提交申请。</p>
+    <p className="section-note">体验 JD 要点、岗位匹配和投递建议的合成样例。</p>
     {data.versions.length ? <div className="ai-resume-selector">
       <form action={assignOpportunityResume}>
         <input type="hidden" name="opportunityId" value={opportunityId} />
@@ -65,12 +63,11 @@ function PanelBody({ opportunityId, returnTo, data, autoStart = false }: {
       </form>
       {selected ? <a className="quiet-link" href={`/api/materials/resume/${selected.id}`} target="_blank" rel="noreferrer">打开当前简历 ↗</a> : null}
     </div> : <div className="ai-empty-resume"><p>先上传一份通用 Master 简历，系统才能做真实匹配。</p><a className="primary-button" href="/materials">去上传简历</a></div>}
-    {selected && autoStart ? <AutoAnalyzeOpportunity opportunityId={opportunityId} /> : null}
-    {selected && !autoStart ? <form action={analyzeOpportunityJd} className="ai-run-form">
+    {selected ? <form action={analyzeOpportunityJd} className="ai-run-form">
       <input type="hidden" name="opportunityId" value={opportunityId} />
       <SubmitButton className="primary-button" pendingLabel="正在凝练 JD 并匹配简历…">{analysis ? "按当前 JD / 简历检查缓存" : "开始 AI 分析"}</SubmitButton>
-      <small>同一 JD＋同一简历版本会复用缓存，不重复计费。</small>
-    </form> : null}
+      <small>演示结果使用合成数据。</small>
+    </form> : <DemoButton className="primary-button" action="岗位 AI 分析">开始 AI 分析</DemoButton>}
 
     {result ? <div className="jd-ai-result">
       <div className="analysis-score-grid analysis-score-grid-wide">
@@ -102,7 +99,7 @@ export function OpportunityAiPanel({ opportunityId, notice, data }: {
   if (notice && popupNotices.has(notice)) {
     return <dialog className="ai-analysis-dialog" open>
       <form method="dialog" className="dialog-close-form"><SubmitButton aria-label="关闭 AI 分析面板" pendingLabel="关闭中…">×</SubmitButton></form>
-      <PanelBody opportunityId={opportunityId} returnTo={returnTo} data={data} autoStart={notice === "jd_imported" || notice === "jd_duplicate"} />
+      <PanelBody opportunityId={opportunityId} returnTo={returnTo} data={data} />
     </dialog>;
   }
   return <section className="detail-panel ai-analysis-panel"><PanelBody opportunityId={opportunityId} returnTo={returnTo} data={data} /></section>;

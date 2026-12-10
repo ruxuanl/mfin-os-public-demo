@@ -35,7 +35,7 @@ export async function AppShell({ user, children }: { user: AppUser; children: Re
           <div className="user-avatar">{user.displayName.slice(0, 1).toUpperCase()}</div>
           <div className="user-summary">
             <strong>{user.displayName}</strong>
-            <small>合成数据 · 仅供浏览</small>
+            <small>合成数据 · 模拟操作</small>
           </div>
           <div className="sidebar-actions">
             <Link href="/settings" className="icon-button" aria-label="打开设置">

@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { Icon } from "@/components/icon";
 import { requireUser } from "@/lib/auth/session";
-import { listBriefs, getSchedules, canGenerate, reportAutomationFailed } from "@/lib/reports/archive";
+import { listBriefs, getSchedules, reportAutomationFailed } from "@/lib/reports/archive";
 import { defaultSchedules } from "@/lib/reports/archive-model";
-import { generateArchiveAction, saveArchiveSchedule } from "@/app/(app)/reports/actions";
+import { saveArchiveSchedule } from "@/app/(app)/reports/actions";
 import { SubmitButton } from "@/components/operation-feedback";
+import { DemoButton } from "@/components/demo-feedback";
 import { getReportCenterData } from "@/lib/reports/data";
 import { ReportSection } from "@/components/report-section";
 import { groupReportItems, reportLabels } from "@/lib/reports/model";
@@ -13,15 +14,14 @@ export const metadata={title:"日报与周报"};
 export default async function ReviewPage({searchParams}:{searchParams:Promise<{type?:string;id?:string;notice?:string}>}) {
  const user=await requireUser(),params=await searchParams;
  const automationFailed=!user.isMock && await reportAutomationFailed(user.id);
- const [briefs,schedules,allowed,legacy]=user.isMock?[[],defaultSchedules,false,null] as const:await Promise.all([listBriefs(user.id),getSchedules(user.id),canGenerate(user.id),getReportCenterData(user)]);
+ const [briefs,schedules,legacy]=user.isMock?[[],defaultSchedules,null] as const:await Promise.all([listBriefs(user.id),getSchedules(user.id),getReportCenterData(user)]);
  const type=params.type==="weekly"?"weekly":"daily";
  const records=Map.groupBy(briefs.filter(b=>b.type===type),b=>b.date);
  const notices:Record<string,string>={generated:"报告与 PDF 已存入档案。",schedule_saved:"生成计划已保存。",generate_failed:"本次未完成，已有档案仍保留。请检查报告权限、预算和本地服务后重试。",schedule_failed:"计划未保存，请重试。"};
  return <div className="page-shell review-editions">
-  <header className="edition-heading"><div><h1>报告档案</h1><p>按日留存，随时回看。打开原始 PDF，阅读完整报告。</p></div><form action={generateArchiveAction}><input type="hidden" name="type" value={type}/><SubmitButton className="primary-button" disabled={!allowed} pendingLabel="正在分析并存档…">生成{type==="daily"?"今天的日报":"本周周报"}</SubmitButton></form></header>
+  <header className="edition-heading"><div><h1>报告档案</h1><p>浏览样例 PDF，或体验一次模拟报告生成。</p></div><DemoButton className="primary-button">{type === "daily" ? "生成今天的日报" : "生成本周周报"}</DemoButton></header>
   {params.notice&&notices[params.notice]?<p className="status-notice" role="status">{notices[params.notice]}</p>:null}
   {automationFailed?<p className="status-notice" role="status">今天的自动报告未完成。为避免重复费用，系统已停止重试；检查权限与本地服务后，可在上方手动生成。</p>:null}
-  {!allowed?<p className="status-notice">请在<Link href="/status">状态中心</Link>开启 AI 总开关与报告权限，并解除隐私锁。</p>:null}
   <details className="edition-settings"><summary>自动生成与 PDF 归档 <span>日报 {schedules[0].time} · 周日 {schedules[1].time}</span></summary><p>北京时间。电脑和本地服务需保持可用；错过时间后当天补生成一次，失败后可手动重试。</p><div className="edition-schedules">{schedules.map(s=><form key={s.type} action={saveArchiveSchedule}><strong>{s.type==="daily"?"每日日报":"每周周日"}</strong><input type="hidden" name="type" value={s.type}/><label>生成时间<input type="time" name="time" defaultValue={s.time} required/></label><label><input type="checkbox" name="enabled" defaultChecked={s.enabled}/>自动生成</label><SubmitButton className="quiet-button" pendingLabel="保存中…">保存计划</SubmitButton></form>)}</div></details>
   <nav className="edition-tabs" aria-label="报告类型">{(["daily","weekly"] as const).map(t=><Link key={t} href={`/review?type=${t}`} aria-current={type===t?"page":undefined}>{t==="daily"?"日报":"周报"} <span>{new Set(briefs.filter(b=>b.type===t).map(b=>b.date)).size}</span></Link>)}</nav>
   <section className="edition-records" aria-label={type==="daily"?"日报记录":"周报记录"}>

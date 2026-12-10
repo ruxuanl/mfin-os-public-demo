@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { useFormStatus } from "react-dom";
+import { showDemoFeedback } from "./demo-feedback";
 
 export function BusyLabel({ children }: { children: ReactNode }) {
   return (
@@ -49,6 +50,14 @@ export function SubmitButton({
       disabled={disabled || pending}
       type={type}
       onClick={(event) => {
+        const form = event.currentTarget.form;
+        if (form?.hasAttribute("data-demo-interactive")) return;
+        if (type === "submit" && form && form.method !== "dialog" &&
+          (form.method === "post" || form.getAttribute("action")?.startsWith("javascript:"))) {
+          event.preventDefault();
+          showDemoFeedback(event.currentTarget.textContent?.trim() ?? "");
+          return;
+        }
         if (!disabled && event.currentTarget.form?.checkValidity() !== false) {
           setSubmitted(true);
         }
@@ -88,6 +97,11 @@ export function OperationLink({
       className={className}
       href={disabled ? "#" : href}
       onClick={(event) => {
+        if (/^\/api\/(?:calendar|gmail)\/oauth\//.test(href)) {
+          event.preventDefault();
+          showDemoFeedback(href.includes("/calendar/") ? "连接 Google Calendar" : "连接 Gmail");
+          return;
+        }
         if (disabled || pending) {
           event.preventDefault();
           return;
