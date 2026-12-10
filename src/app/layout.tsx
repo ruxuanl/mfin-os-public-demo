@@ -1,15 +1,41 @@
 import type { Metadata, Viewport } from "next";
-import { Workspace } from "@/components/workspace";
+
 import "./globals.css";
+import "./workspace-design.css";
+import "./desktop-glass.css";
+import "./public-demo.css";
 
 export const metadata: Metadata = {
-  title: { default: "MFin OS · Public Demo", template: "%s · MFin OS" },
-  description: "A hands-on workspace for TMT research, source triage, and recruiting workflows.",
-  icons: { icon: "/icon.svg" },
+  title: { default: "MFin OS", template: "%s · MFin OS" },
+  description: "港大 MFin 学业与求职个人系统",
+  applicationName: "MFin OS",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "MFin OS"
+  },
+  icons: {
+    icon: "/icon.svg",
+    apple: "/icon.svg"
+  }
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f3f0e8" };
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f8fa" },
+    { media: "(prefers-color-scheme: dark)", color: "#14161a" }
+  ]
+};
 
-export default function Layout({ children }: { children: React.ReactNode }) {
-  return <html lang="en"><body><Workspace>{children}</Workspace></body></html>;
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="zh-Hans" suppressHydrationWarning>
+      <body>
+        {children}
+      </body>
+    </html>
+  );
 }

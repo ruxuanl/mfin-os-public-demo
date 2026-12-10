@@ -1,0 +1,2 @@
+import type {SupabaseClient} from '@supabase/supabase-js';import type {Database} from './database.types';
+export function createClient(){return {rpc:async(name:string,args:unknown)=>{const response=await fetch('/api/local/rpc',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name,args})});const result=await response.json();if(!result.error){const channel=new BroadcastChannel('workspace-changes');channel.postMessage('updated');channel.close();}return result;}} as unknown as SupabaseClient<Database>;}

@@ -1,77 +1,43 @@
 # MFin OS · Public Demo
 
-[Open the live demo](https://mfin-os-public-demo.vercel.app/)
+[Open the original MFin OS workspace with synthetic data](https://mfin-os-public-demo.vercel.app/)
 
-MFin OS is a personal workspace for turning TMT research inputs into decisions and follow-up actions. This public edition uses a fictional AI infrastructure coverage universe to show how an analyst can review source notes, compare operating scenarios, generate a source-linked brief for approval, and manage a recruiting pipeline in the same workspace.
+MFin OS is a personal operating workspace for recruiting, coursework, email triage, scheduling, and review. This public deployment uses the existing MFin OS application and the previously prepared demonstration dataset. Visitors can open the workspace without signing in.
 
-## Try it in 30 seconds
+## Walkthrough
 
-1. Open **Research**, switch from Base to Bull, and select a quarter to inspect the numbers.
-2. Open a linked source in **Inbox** and mark it reviewed.
-3. Follow **Open brief workflow** to generate a draft, approve it, or undo the save.
+- Open the **Dashboard** to review the application funnel and inbox activity.
+- Switch between tracked roles and the candidate pool under **实习**. Open a record to review its JD, stage, and timeline.
+- Browse **收件箱**, **日历**, **学业**, **秋招**, and **材料** to inspect related sample records.
+- Open **日报与周报** to read archived reports or **模拟面试** to review sample questions, answers, feedback, and PDF records.
 
-English and Simplified Chinese are available in the header. **Reset demo** restores the sample records in the current browser and retains your language preference.
+The original app interface is in Simplified Chinese. The sample workspace is anchored to November 2026.
 
-## Product walkthrough
-
-| Workspace | What you can do |
+| Today | Dashboard |
 | --- | --- |
-| Today | See pending sources and tracked opportunities, and check off a time-blocked action plan. |
-| Research | Switch AI compute, cloud, and networking coverage. Inspect quarterly sample and forecast values, model a ±15% scenario, and edit a thesis note. |
-| Source inbox | Search bilingual fixture content, filter by review status, and inspect the source excerpt and research follow-up. |
-| Recruiting pipeline | Review simulated radar results, switch between internships and graduate roles, edit deadlines and stages, and review a pasted job description before saving it to the candidate pool. |
-| Brief workflow | Select evidence, preview a deterministic source-linked draft, approve it locally, and undo the save. |
+| ![MFin OS daily workspace](docs/screenshots/original-01-today.png) | ![MFin OS recruiting dashboard](docs/screenshots/original-02-dashboard.png) |
 
-| Today | Research |
+| Tracked internships | Interview archive |
 | --- | --- |
-| ![MFin OS daily workspace with action plan and source queue](docs/screenshots/01-today.png) | ![AI infrastructure research and quarterly scenarios](docs/screenshots/02-research.png) |
+| ![MFin OS internship workspace](docs/screenshots/original-03-internships.png) | ![Original interview archive with synthetic records](docs/screenshots/original-04-interviews.png) |
 
-| Brief workflow | Recruiting pipeline |
-| --- | --- |
-| ![Simulated briefing awaiting approval](docs/screenshots/03-workflow.png) | ![Recruiting pipeline after importing a sample JD](docs/screenshots/04-pipeline.png) |
+[Mobile workspace screenshot](docs/screenshots/original-05-mobile.png)
 
-[Mobile workspace screenshot](docs/screenshots/05-mobile-today.png)
+## Public data boundary
 
-## Architecture and data
+The public deployment imports the original demonstration copy's synthetic records. It reads bundled JSON and sample PDFs. Searches, filters, tabs, record details, and archive downloads are available. The public instance has a read-only data adapter and denies write requests. External account connections, uploads, live model inference, and scheduled automation are disabled.
 
-```text
-Vercel CDN → Next.js static routes → React interactions
-                                         ↕
-                        Synthetic TypeScript fixtures + localStorage
-```
+The private application uses Next.js, React, TypeScript, Supabase/PostgreSQL and authorized integrations. This deployment uses a dedicated Vercel project and the original workspace components, with a fixture-backed adapter in place of the personal database and providers.
 
-The public edition preserves the original workspace’s App Router structure, navy-and-silver desktop palette, mobile navigation, icon set, and rule-based JD parser. The AI infrastructure scenario model is a demo addition. It applies the selected adjustment to each FY27 base quarter and calculates year-over-year growth against the FY26 sample total.
+## Run or deploy
 
-The private edition uses Supabase/PostgreSQL and authorized Google integrations for a single-user workflow. The Public Demo has a separate repository history and Vercel project. Its build contains no database client, credentials, backend API routes, account authorization, scheduled jobs, or model calls. Its records and sources are fictional. Visitor edits are stored in the current browser and are resettable. Imported text is processed locally.
-
-The brief workflow demonstrates an agent-style approval boundary with deterministic fixture text and explicit source references. The recruiting tracker records stage changes locally. It does not send messages or submit applications.
-
-OpenAI Codex was used to inspect the existing implementation, build this edition, and run verification. Token usage is not used as a product capability or performance metric. An evaluation dataset for brief quality and versioned scenario exports are future work.
-
-## Run locally
-
-Node.js 24 and npm are required. No environment variables or credentials are needed.
+Use Node.js 24.
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). To check the production-style static build:
+Open [localhost:3000](http://localhost:3000). For a production-style build, run `npm run build` and `npm start`. The repository runs without credentials.
 
-```bash
-npm run lint
-npm run typecheck
-npm test
-npm run build
-npx playwright install chromium
-npm run test:browser
-```
-
-`npm run preview` serves the export on port 4173 with the configured security headers. Set `DEMO_URL` to run the same browser checks against a deployed domain. Playwright uses a fresh browser context per test and runs desktop and mobile viewports.
-
-## Deploy
-
-Import this repository into a **separate** Vercel project or link it from the [Vercel CLI](https://vercel.com/docs/cli/deploy). Select **Other** as the framework preset. The included `vercel.json` runs `npm ci` and `npm run build`, serves `out/` and configures security headers. The public production hostname should be accessible without deployment protection. Keep the demo project’s environment empty.
-
-The `out/` directory can also be served on another static host with directory indexes and equivalent response headers.
+Deploy to a separate Vercel project using the **Next.js** preset and the included `vercel.json`. Keep the project environment clear of personal account credentials. The Next.js package is patched in this public deployment independently of the personal installation.

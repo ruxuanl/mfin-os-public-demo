@@ -1,0 +1,1 @@
+import type {SupabaseClient} from '@supabase/supabase-js';import type {Database} from './database.types';import {localClient} from '@/lib/local-store';export async function createClient(){return localClient as unknown as SupabaseClient<Database>;}

@@ -1,9 +1,7 @@
 .git/
-.next/
-out/
-node_modules/
 .env*
+.next/
+node_modules/
 docs/
-tests/
-test-results/
-playwright-report/
+*.log
+*.sqlite*

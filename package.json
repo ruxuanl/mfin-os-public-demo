@@ -1,30 +1,36 @@
 {
-  "name": "mfin-os-public-demo",
-  "version": "1.0.0",
+  "name": "@hku-mfin/web",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24" },
+  "engines": { "node": "24.x" },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "lint": "eslint src --max-warnings=0",
-    "typecheck": "next typegen && tsc --noEmit",
-    "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.mts",
-    "preview": "node scripts/serve.mjs",
-    "test:browser": "playwright test"
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
+    "@supabase/ssr": "0.12.4",
+    "@supabase/supabase-js": "2.112.2",
     "next": "16.5.1",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "openai": "7.8.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "unpdf": "1.8.1",
+    "yauzl": "3.4.0"
   },
   "devDependencies": {
-    "@playwright/test": "^1.58.0",
-    "@types/node": "^24.0.0",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
-    "eslint": "^9.39.0",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@types/yauzl": "3.4.0",
+    "eslint": "9.39.5",
     "eslint-config-next": "16.5.1",
-    "typescript": "^6.0.0"
+    "fflate": "0.8.2",
+    "typescript": "6.0.3",
+    "vitest": "4.1.10"
   }
 }

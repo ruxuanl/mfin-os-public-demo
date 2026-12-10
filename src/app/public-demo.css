@@ -1,0 +1,10 @@
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
